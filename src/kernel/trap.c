@@ -25,7 +25,13 @@ uint32_t *trap_handler(unsigned int cause, uint32_t *sp) {
 	uart_puts("[KERNEL] Exception: mcause = ");
 	uart_puthex(cause);
 	uart_puts("\n");
-	
+
+	uart_puts("[KERNEL] mepc = ");
+	uint32_t epc;
+	asm volatile("csrr %0, mepc" : "=r"(epc));
+	uart_puthex(epc);
+	uart_puts("\n");
+
 	while(1);
     }
 
