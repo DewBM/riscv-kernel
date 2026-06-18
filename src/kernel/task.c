@@ -13,7 +13,13 @@ void task_create(void (*task_function)(void)) {
 
     uint32_t *sp = (uint32_t *)(stack_list[num_tasks] + STACK_SIZE);
 
-    *(--sp) = (uint32_t)task_function;
+    sp -= 31;
+
+    for (int i=0; i < 31; i++) {
+	sp[i] = 0;
+    }
+
+    sp[30] = (uint32_t)task_function;
 
     task->sp = sp;
     task->id = num_tasks;

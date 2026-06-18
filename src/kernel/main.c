@@ -23,22 +23,28 @@ extern void trap_vector(void);
 
 void task1() {
     while (1) {
-        uart_puts("Task 1 running\n");
+	uart_puts("Task 1 running\n");
         for (volatile int i = 0; i < 1000000; i++);
     }
 }
 
 void task2() {
     while (1) {
-        uart_puts("Task 2 running\n");
+	uart_puts("Task 2 running\n");
         for (volatile int i = 0; i < 1000000; i++);
     }
 }
 
+void idle_task() {
+    while (1) {
+	asm volatile("wfi");
+    }
+}
 
 void kernel_main() {
     uart_puts("Kernel starting...\n");
 
+    task_create(idle_task);
     task_create(task1);
     task_create(task2);
 
@@ -54,11 +60,5 @@ void kernel_main() {
     csr_set(mstatus, MSTATUS_MIE);
 
     uart_puts("Traps and machine timer interrupts enabled...\n");
-
-    while (1) {
-	asm volatile("wfi");
-    }
-
-    asm volatile(".word 0xffffffff");
 
 }
